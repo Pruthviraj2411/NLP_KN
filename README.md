@@ -10,6 +10,17 @@ This repository contains Jupyter notebooks that demonstrate fundamental natural 
 - [Lemmatization.ipynb](Lemmatization.ipynb): Converting words to their base forms with `WordNetLemmatizer`.
 - [Parts_of_Speech.ipynb](Parts_of_Speech.ipynb): Assigning Penn Treebank part-of-speech tags to words.
 - [Named_entity_recognition.ipynb](Named_entity_recognition.ipynb): Identifying named entities such as people, locations, organizations, and awards.
+- [BOW+N-GRAM+TF-IDF.ipynb](%20BOW+N-GRAM+TF-IDF.ipynb): Creating Bag-of-Words, n-gram, and TF-IDF text features.
+- [Spam_ham_project_using_nltk.ipynb](Spam_ham_project_using_nltk.ipynb): SMS spam/ham classification with NLTK preprocessing, BoW, TF-IDF, and Naive Bayes.
+- [Spam_Ham_BOW_TFIDF_train_test.ipynb](Spam_Ham_BOW_TFIDF_train_test.ipynb): SMS spam/ham classification with the train/test split before fitting the BoW and TF-IDF vectorizers.
+- [Word2vec.ipynb](Word2vec.ipynb): Word embeddings with Gensim Word2Vec and pretrained Google News vectors.
+
+## Data
+
+The `archive/` directory contains the SMS spam dataset in two formats:
+
+- `SMSSpamCollection.csv`
+- `SpamCollectionSMS.txt`
 
 ## Topics Covered
 
@@ -19,20 +30,27 @@ This repository contains Jupyter notebooks that demonstrate fundamental natural 
 - WordNet lemmatization
 - Part-of-speech tagging
 - Named-entity recognition
+- Bag-of-Words, n-gram, and TF-IDF text vectorization
+- SMS spam/ham classification with Naive Bayes
+- Word2Vec word embeddings
 
 ## Requirements
 
 - Python 3
 - Jupyter Notebook or JupyterLab
 - NLTK
+- pandas
+- NumPy
+- scikit-learn
+- Gensim
 - `svgling` (optional; needed for SVG rendering of NLTK entity trees in Jupyter)
 
 ## Setup
 
-Install Jupyter, NLTK, and the optional tree-rendering package:
+Install the notebook dependencies and the optional tree-rendering package:
 
 ```bash
-python -m pip install jupyter nltk svgling
+python -m pip install jupyter nltk pandas numpy scikit-learn gensim svgling
 ```
 
 Download the NLTK resources used by the notebooks:
@@ -56,10 +74,10 @@ nltk.download()
 
 ## Running the Notebooks
 
-From the project directory, start Jupyter:
+From the project directory, start Jupyter so the notebooks can access the files in `archive/`:
 
 ```bash
 jupyter notebook
 ```
 
-Open a notebook and run the cells in order. Start with `Tokenization.ipynb`, then continue with the stop-word, stemming, and lemmatization examples before running the POS and named-entity notebooks.
+Open a notebook and run the cells in order. Start with the tokenization, stop-word, stemming, and lemmatization examples, then try the POS and named-entity notebooks. The BoW/TF-IDF and spam/ham notebooks demonstrate text classification, while `Word2vec.ipynb` demonstrates word embeddings. The Word2Vec notebook downloads pretrained Google News vectors and may require a large download.
