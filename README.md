@@ -10,9 +10,10 @@ This repository contains Jupyter notebooks that demonstrate fundamental natural 
 - [Lemmatization.ipynb](Lemmatization.ipynb): Converting words to their base forms with `WordNetLemmatizer`.
 - [Parts_of_Speech.ipynb](Parts_of_Speech.ipynb): Assigning Penn Treebank part-of-speech tags to words.
 - [Named_entity_recognition.ipynb](Named_entity_recognition.ipynb): Identifying named entities such as people, locations, organizations, and awards.
-- [BOW+N-GRAM+TF-IDF.ipynb](%20BOW+N-GRAM+TF-IDF.ipynb): Creating Bag-of-Words, n-gram, and TF-IDF text features.
+- [BOW+N-GRAM+TF-IDF.ipynb](BOW+N-GRAM+TF-IDF.ipynb): Creating Bag-of-Words, n-gram, and TF-IDF text features.
 - [Spam_ham_project_using_nltk.ipynb](Spam_ham_project_using_nltk.ipynb): SMS spam/ham classification with NLTK preprocessing, BoW, TF-IDF, and Naive Bayes.
 - [Spam_Ham_BOW_TFIDF_train_test.ipynb](Spam_Ham_BOW_TFIDF_train_test.ipynb): SMS spam/ham classification with the train/test split before fitting the BoW and TF-IDF vectorizers.
+- [Spam_ham_project_using_word2vec,Avg_word2vec.ipynb](Spam_ham_project_using_word2vec,Avg_word2vec.ipynb): SMS spam/ham classification with lemmatization, Gensim Word2Vec embeddings, average-word vectors, and a Random Forest classifier.
 - [Word2vec.ipynb](Word2vec.ipynb): Word embeddings with Gensim Word2Vec and pretrained Google News vectors.
 
 ## Data
@@ -33,6 +34,8 @@ The `archive/` directory contains the SMS spam dataset in two formats:
 - Bag-of-Words, n-gram, and TF-IDF text vectorization
 - SMS spam/ham classification with Naive Bayes
 - Word2Vec word embeddings
+- Average Word2Vec document embeddings
+- SMS spam/ham classification with a Random Forest classifier
 
 ## Requirements
 
