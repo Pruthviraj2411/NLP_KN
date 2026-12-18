@@ -15,6 +15,7 @@ This repository contains Jupyter notebooks that demonstrate fundamental natural 
 - [Spam_Ham_BOW_TFIDF_train_test.ipynb](Spam_Ham_BOW_TFIDF_train_test.ipynb): SMS spam/ham classification with the train/test split before fitting the BoW and TF-IDF vectorizers.
 - [Spam_ham_project_using_word2vec,Avg_word2vec.ipynb](Spam_ham_project_using_word2vec,Avg_word2vec.ipynb): SMS spam/ham classification with lemmatization, Gensim Word2Vec embeddings, average-word vectors, and a Random Forest classifier.
 - [Word2vec.ipynb](Word2vec.ipynb): Word embeddings with Gensim Word2Vec and pretrained Google News vectors.
+- [Kindle_review_sentiment_analysis.ipynb](Kindle_review_sentiment_analysis.ipynb): Preprocessing Kindle reviews, mapping ratings to positive/negative labels, and creating Bag-of-Words and TF-IDF features.
 
 ## Data
 
@@ -22,6 +23,8 @@ The `archive/` directory contains the SMS spam dataset in two formats:
 
 - `SMSSpamCollection.csv`
 - `SpamCollectionSMS.txt`
+
+The Kindle review notebook downloads the `bharadwaj6/kindle-reviews` dataset using KaggleHub.
 
 ## Topics Covered
 
@@ -36,6 +39,7 @@ The `archive/` directory contains the SMS spam dataset in two formats:
 - Word2Vec word embeddings
 - Average Word2Vec document embeddings
 - SMS spam/ham classification with a Random Forest classifier
+- Kindle review sentiment labeling and text feature extraction
 
 ## Requirements
 
@@ -46,6 +50,8 @@ The `archive/` directory contains the SMS spam dataset in two formats:
 - NumPy
 - scikit-learn
 - Gensim
+- KaggleHub
+- BeautifulSoup4
 - `svgling` (optional; needed for SVG rendering of NLTK entity trees in Jupyter)
 
 ## Setup
@@ -53,7 +59,7 @@ The `archive/` directory contains the SMS spam dataset in two formats:
 Install the notebook dependencies and the optional tree-rendering package:
 
 ```bash
-python -m pip install jupyter nltk pandas numpy scikit-learn gensim svgling
+python -m pip install jupyter nltk pandas numpy scikit-learn gensim kagglehub beautifulsoup4 svgling
 ```
 
 Download the NLTK resources used by the notebooks:
