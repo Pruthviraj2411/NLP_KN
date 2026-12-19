@@ -90,3 +90,16 @@ jupyter notebook
 ```
 
 Open a notebook and run the cells in order. Start with the tokenization, stop-word, stemming, and lemmatization examples, then try the POS and named-entity notebooks. The BoW/TF-IDF and spam/ham notebooks demonstrate text classification, while `Word2vec.ipynb` demonstrates word embeddings. The Word2Vec notebook downloads pretrained Google News vectors and may require a large download.
+
+## Adding Files to Git
+
+Check which files are new or changed, then stage only the files you want to include:
+
+```bash
+git status --short
+git add path/to/new-file
+git diff --cached --stat
+git commit -m "Add description of the new file"
+```
+
+Replace `path/to/new-file` with the file path. To stage multiple specific files, list each path after `git add`.
