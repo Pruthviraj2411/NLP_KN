@@ -1,45 +1,290 @@
-# NLP_KN
+# Natural Language Processing Notebook Collection
 
-This repository contains Jupyter notebooks that demonstrate fundamental natural language processing (NLP) techniques with Python and NLTK.
+This repository is a hands-on introduction to Natural Language Processing (NLP) using Python, NLTK, scikit-learn, and Gensim.
 
-## Notebooks
+The notebooks explain common text-processing steps and show how to turn raw text into features for machine-learning models. You can open any notebook independently, but the recommended learning order is explained below.
 
-- [Tokenization.ipynb](Tokenization.ipynb): Sentence and word tokenization using `sent_tokenize`, `word_tokenize`, `wordpunct_tokenize`, and `TreebankWordTokenizer`.
-- [Stopwords.ipynb](Stopwords.ipynb): Listing and removing English and French stop words, with a stemming example.
-- [Stemming.ipynb](Stemming.ipynb): Porter stemming, regular-expression stemming, and Snowball stemming.
-- [Lemmatization.ipynb](Lemmatization.ipynb): Converting words to their base forms with `WordNetLemmatizer`.
-- [Parts_of_Speech.ipynb](Parts_of_Speech.ipynb): Assigning Penn Treebank part-of-speech tags to words.
-- [Named_entity_recognition.ipynb](Named_entity_recognition.ipynb): Identifying named entities such as people, locations, organizations, and awards.
-- [BOW+N-GRAM+TF-IDF.ipynb](BOW+N-GRAM+TF-IDF.ipynb): Creating Bag-of-Words, n-gram, and TF-IDF text features.
-- [Spam_ham_project_using_nltk.ipynb](Spam_ham_project_using_nltk.ipynb): SMS spam/ham classification with NLTK preprocessing, BoW, TF-IDF, and Naive Bayes.
-- [Spam_Ham_BOW_TFIDF_train_test.ipynb](Spam_Ham_BOW_TFIDF_train_test.ipynb): SMS spam/ham classification with the train/test split before fitting the BoW and TF-IDF vectorizers.
-- [Spam_ham_project_using_word2vec,Avg_word2vec.ipynb](Spam_ham_project_using_word2vec,Avg_word2vec.ipynb): SMS spam/ham classification with lemmatization, Gensim Word2Vec embeddings, average-word vectors, and a Random Forest classifier.
-- [Word2vec.ipynb](Word2vec.ipynb): Word embeddings with Gensim Word2Vec and pretrained Google News vectors.
-- [Kindle_review_sentiment_analysis.ipynb](Kindle_review_sentiment_analysis.ipynb): Preprocessing Kindle reviews, mapping ratings to positive/negative labels, and creating Bag-of-Words and TF-IDF features.
+## Table of Contents
 
-## Data
+- [Learning Path](#learning-path)
+- [NLP Fundamentals](#nlp-fundamentals)
+- [Text Representation](#text-representation)
+- [Machine Learning Projects](#machine-learning-projects)
+- [Notebook Index](#notebook-index)
+- [Datasets](#datasets)
+- [Requirements](#requirements)
+- [Setup](#setup)
+- [Running the Notebooks](#running-the-notebooks)
+- [Troubleshooting](#troubleshooting)
+
+## Learning Path
+
+Follow the notebooks in this order if you are learning NLP for the first time:
+
+1. **Tokenization** - split text into sentences and words.
+2. **Stop words** - remove common words that usually add little meaning.
+3. **Stemming** - reduce words to shorter word stems.
+4. **Lemmatization** - reduce words to valid dictionary forms.
+5. **Part-of-speech tagging** - identify whether words are nouns, verbs, adjectives, and more.
+6. **Named-entity recognition** - find people, organizations, locations, and other entities.
+7. **Text representation** - convert text into numerical features.
+8. **Classification projects** - train and evaluate models on text data.
+
+## NLP Fundamentals
+
+### 1. Tokenization
+
+**Notebook:** [Tokenization.ipynb](Tokenization.ipynb)
+
+**What it teaches**
+
+- Splitting text into sentences.
+- Splitting sentences into words.
+- Comparing word tokenizers for punctuation and contractions.
+
+**Key tools**
+
+- `sent_tokenize`
+- `word_tokenize`
+- `wordpunct_tokenize`
+- `TreebankWordTokenizer`
+
+**Why it matters**
+
+Most NLP pipelines start with tokenization because a model needs to process a text as individual words or sentences rather than one continuous string.
+
+### 2. Stop Words
+
+**Notebook:** [Stopwords.ipynb](Stopwords.ipynb)
+
+**What it teaches**
+
+- Listing stop words for a language.
+- Removing stop words from text.
+- Working with English and French stop-word lists.
+
+**Key tool**
+
+- `nltk.corpus.stopwords`
+
+**Why it matters**
+
+Removing very common words such as "the", "is", and "a" can reduce noise and produce smaller feature sets. Stop-word removal should be tested because it is not always beneficial for every model.
+
+### 3. Stemming
+
+**Notebook:** [Stemming.ipynb](Stemming.ipynb)
+
+**What it teaches**
+
+- Porter stemming.
+- Regular-expression stemming.
+- Snowball stemming.
+
+**Example**
+
+Words such as "playing", "played", and "plays" may be reduced to a shared stem.
+
+**Why it matters**
+
+Stemming groups related word forms. It is fast, but the resulting stem may not be a real word.
+
+### 4. Lemmatization
+
+**Notebook:** [Lemmatization.ipynb](Lemmatization.ipynb)
+
+**What it teaches**
+
+- Converting words to their dictionary base forms.
+- Using word and context information with `WordNetLemmatizer`.
+
+**Example**
+
+"better" can become "good", and "studies" can become "study".
+
+**Why it matters**
+
+Lemmatization is generally more linguistically accurate than stemming because it returns valid words.
+
+### 5. Part-of-Speech Tagging
+
+**Notebook:** [Parts_of_Speech.ipynb](Parts_of_Speech.ipynb)
+
+**What it teaches**
+
+- Assigning grammatical categories to words.
+- Using Penn Treebank-style tags.
+- Recognizing nouns, verbs, adjectives, adverbs, and pronouns.
+
+**Key tool**
+
+- `nltk.pos_tag`
+
+**Why it matters**
+
+Part-of-speech information helps later NLP steps understand word meaning and sentence structure.
+
+### 6. Named-Entity Recognition
+
+**Notebook:** [Named_entity_recognition.ipynb](Named_entity_recognition.ipynb)
+
+**What it teaches**
+
+- Finding names of people.
+- Finding locations and organizations.
+- Grouping nearby entity words.
+- Visualizing entity relationships and parse trees.
+
+**Key tools**
+
+- `nltk.ne_chunk`
+- `nltk.pos_tag`
+
+**Why it matters**
+
+Named-entity recognition extracts structured information from unstructured text.
+
+## Text Representation
+
+Machine-learning models need numbers, so text must be converted into numerical features.
+
+### Bag-of-Words
+
+**Notebook:** [BOW+N-GRAM+TF-IDF.ipynb](%20BOW+N-GRAM+TF-IDF.ipynb)
+
+Bag-of-Words represents a document by counting how often each word appears. It ignores word order but works well as a simple baseline.
+
+**Key tool:** `CountVectorizer`
+
+### N-Grams
+
+**Notebook:** [BOW+N-GRAM+TF-IDF.ipynb](%20BOW+N-GRAM+TF-IDF.ipynb)
+
+N-grams are sequences of adjacent words:
+
+- Unigram: `["machine"]`
+- Bigram: `["machine", "learning"]`
+- Trigram: `["machine", "learning", "model"]`
+
+N-grams preserve limited word-order information.
+
+### TF-IDF
+
+**Notebook:** [BOW+N-GRAM+TF-IDF.ipynb](%20BOW+N-GRAM+TF-IDF.ipynb)
+
+TF-IDF gives important words a higher weight and reduces the influence of words that appear in many documents.
+
+**Key tool:** `TfidfVectorizer`
+
+### Word2Vec
+
+**Notebook:** [Word2vec.ipynb](Word2vec.ipynb)
+
+**What it teaches**
+
+- Training or loading word embeddings.
+- Representing words as dense vectors.
+- Finding words with similar vector representations.
+- Using pretrained Google News vectors.
+
+**Key tools**
+
+- Gensim `Word2Vec`
+- Gensim `KeyedVectors`
+- Gensim model downloader
+
+**Why it matters**
+
+Unlike one-hot or count vectors, embeddings capture relationships between words. The Google News vectors may require a large download.
+
+## Machine Learning Projects
+
+### SMS Spam Classification with NLTK, BoW, and TF-IDF
+
+**Notebook:** [Spam_ham_project_using_nltk.ipynb](Spam_ham_project_using_nltk.ipynb)
+
+**Workflow**
+
+1. Clean and preprocess SMS messages.
+2. Remove stop words and apply stemming.
+3. Convert text into Bag-of-Words and TF-IDF features.
+4. Split the data into training and test sets.
+5. Train a Naive Bayes classifier.
+6. Evaluate accuracy and other classification metrics.
+
+**Model:** Multinomial Naive Bayes
+
+### SMS Spam Classification with a Safe Train/Test Split
+
+**Notebook:** [Spam_Ham_BOW_TFIDF_train_test.ipynb](Spam_Ham_BOW_TFIDF_train_test.ipynb)
+
+This notebook fits the CountVectorizer and TfidfVectorizer only on training data. This reduces data leakage and creates a more realistic evaluation.
+
+**Why it matters**
+
+A test set must remain unseen while preprocessing parameters and models are learned.
+
+### SMS Spam Classification with Word2Vec
+
+**Notebook:** [Spam_ham_project_using_word2vec,Avg_word2vec.ipynb](Spam_ham_project_using_word2vec,Avg_word2vec.ipynb)
+
+**Workflow**
+
+1. Clean the SMS messages.
+2. Lemmatize the words.
+3. Train or load Word2Vec embeddings.
+4. Average word vectors to represent each message.
+5. Train a Random Forest classifier.
+6. Measure the model's performance.
+
+**Model:** Random Forest
+
+### Kindle Review Sentiment Analysis
+
+**Notebook:** [Kindle_review_sentiment_analysis.ipynb](Kindle_review_sentiment_analysis.ipynb)
+
+**Workflow**
+
+1. Download the Kindle review dataset with KaggleHub.
+2. Clean HTML and review text.
+3. Remove stop words and apply lemmatization.
+4. Convert ratings into binary sentiment labels.
+5. Create BoW or TF-IDF features.
+6. Train a Naive Bayes classifier.
+
+**Model:** Multinomial Naive Bayes
+
+## Notebook Index
+
+| Notebook | Main topic | Libraries or techniques |
+|---|---|---|
+| [Tokenization.ipynb](Tokenization.ipynb) | Text splitting | NLTK |
+| [Stopwords.ipynb](Stopwords.ipynb) | Stop-word removal | NLTK |
+| [Stemming.ipynb](Stemming.ipynb) | Word stems | Porter, regexp, and Snowball stemmers |
+| [Lemmatization.ipynb](Lemmatization.ipynb) | Dictionary word forms | WordNet |
+| [Parts_of_Speech.ipynb](Parts_of_Speech.ipynb) | Grammatical tagging | NLTK POS tagging |
+| [Named_entity_recognition.ipynb](Named_entity_recognition.ipynb) | Entity extraction | NLTK chunking |
+| [BOW+N-GRAM+TF-IDF.ipynb](%20BOW+N-GRAM+TF-IDF.ipynb) | Text vectorization | CountVectorizer, TfidfVectorizer |
+| [Word2vec.ipynb](Word2vec.ipynb) | Dense word vectors | Gensim |
+| [Spam_ham_project_using_nltk.ipynb](Spam_ham_project_using_nltk.ipynb) | Spam classification | Naive Bayes |
+| [Spam_Ham_BOW_TFIDF_train_test.ipynb](Spam_Ham_BOW_TFIDF_train_test.ipynb) | Leakage-safe text classification | Scikit-learn |
+| [Spam_ham_project_using_word2vec,Avg_word2vec.ipynb](Spam_ham_project_using_word2vec,Avg_word2vec.ipynb) | Embedding-based classification | Gensim, Random Forest |
+| [Kindle_review_sentiment_analysis.ipynb](Kindle_review_sentiment_analysis.ipynb) | Sentiment classification | KaggleHub, BeautifulSoup, TF-IDF |
+
+## Datasets
+
+### SMS Spam Collection
 
 The `archive/` directory contains the SMS spam dataset in two formats:
 
-- `SMSSpamCollection.csv`
-- `SpamCollectionSMS.txt`
+- [SMSSpamCollection.csv](archive/SMSSpamCollection.csv)
+- [SpamCollectionSMS.txt](archive/SpamCollectionSMS.txt)
 
-The Kindle review notebook downloads the `bharadwaj6/kindle-reviews` dataset using KaggleHub.
+These files are used by the SMS spam/ham notebooks.
 
-## Topics Covered
+### Kindle Reviews
 
-- Sentence and word tokenization
-- English and French stop words
-- Porter, regexp, and Snowball stemming
-- WordNet lemmatization
-- Part-of-speech tagging
-- Named-entity recognition
-- Bag-of-Words, n-gram, and TF-IDF text vectorization
-- SMS spam/ham classification with Naive Bayes
-- Word2Vec word embeddings
-- Average Word2Vec document embeddings
-- SMS spam/ham classification with a Random Forest classifier
-- Kindle review sentiment labeling and text feature extraction
+The Kindle sentiment notebook downloads the Kindle review dataset through KaggleHub. A Kaggle account or configured Kaggle credentials may be required.
 
 ## Requirements
 
@@ -52,21 +297,32 @@ The Kindle review notebook downloads the `bharadwaj6/kindle-reviews` dataset usi
 - Gensim
 - KaggleHub
 - BeautifulSoup4
-- `svgling` (optional; needed for SVG rendering of NLTK entity trees in Jupyter)
+- `svgling` for optional SVG rendering of NLTK entity trees
 
 ## Setup
 
-Install the notebook dependencies and the optional tree-rendering package:
+Create a virtual environment and install the required packages:
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
 python -m pip install jupyter nltk pandas numpy scikit-learn gensim kagglehub beautifulsoup4 svgling
 ```
 
-Download the NLTK resources used by the notebooks:
+On Windows PowerShell, activate the environment with:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Download the NLTK resources used throughout the notebooks:
 
 ```python
 import nltk
+
 nltk.download("punkt")
+nltk.download("punkt_tab")
 nltk.download("stopwords")
 nltk.download("wordnet")
 nltk.download("omw-1.4")
@@ -75,31 +331,37 @@ nltk.download("maxent_ne_chunker_tab")
 nltk.download("words")
 ```
 
-You can also open the NLTK downloader interface:
-
-```python
-nltk.download()
-```
+The older NLTK versions may use `averaged_perceptron_tagger` instead of `averaged_perceptron_tagger_eng`.
 
 ## Running the Notebooks
 
-From the project directory, start Jupyter so the notebooks can access the files in `archive/`:
+Start Jupyter from the repository directory:
 
 ```bash
 jupyter notebook
 ```
 
-Open a notebook and run the cells in order. Start with the tokenization, stop-word, stemming, and lemmatization examples, then try the POS and named-entity notebooks. The BoW/TF-IDF and spam/ham notebooks demonstrate text classification, while `Word2vec.ipynb` demonstrates word embeddings. The Word2Vec notebook downloads pretrained Google News vectors and may require a large download.
+Open a notebook and run each code cell in order. Keep the active environment running while using the notebooks.
 
-## Adding Files to Git
+Recommended notebook sequence:
 
-Check which files are new or changed, then stage only the files you want to include:
+1. Fundamentals: tokenization, stop words, stemming, lemmatization, POS tagging, and NER.
+2. Representation: BoW, n-grams, TF-IDF, and Word2Vec.
+3. Projects: spam classification and Kindle sentiment analysis.
+
+## Troubleshooting
+
+### Missing NLTK resource
+
+Run the download command for the resource named in the error message.
+
+### Jupyter cannot find a package
+
+Activate the virtual environment, install the package, and ensure Jupyter is launched from the same environment:
 
 ```bash
-git status --short
-git add path/to/new-file
-git diff --cached --stat
-git commit -m "Add description of the new file"
+python -m pip install jupyter
+python -m ipykernel install --user --name=nlp-kn
 ```
 
-Replace `path/to/new-file` with the file path. To stage multiple specific files, list each path after `git add`.
+Then select the `nlp-kn` kernel inside Jupyter.
