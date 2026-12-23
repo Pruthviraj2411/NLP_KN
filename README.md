@@ -1,453 +1,209 @@
-# 🤖 TY Machine Learning Practicals
+# Natural Language Processing with Python
 
-Welcome to my **Third Year Machine Learning Practicals Repository!**
+This repository contains Jupyter notebooks for learning and practicing core Natural Language Processing (NLP) concepts. The examples use NLTK, scikit-learn, and Gensim with SMS spam and Kindle review datasets.
 
-This repository contains practical implementations of various Machine Learning algorithms using Python and Jupyter Notebook.
+The repository progresses from basic text preprocessing to text-vectorization techniques and supervised text classification.
 
-The main objective is to understand supervised learning, unsupervised learning, dimensionality reduction, regression, classification, clustering, and reinforcement learning through hands-on experiments.
+## Table of Contents
 
-The practicals use real-world datasets to demonstrate how machine learning algorithms can solve different prediction and classification problems.
+- [Learning Path](#learning-path)
+- [Notebooks](#notebooks)
+- [Text-Processing Fundamentals](#text-processing-fundamentals)
+- [Text Representation](#text-representation)
+- [Classification Projects](#classification-projects)
+- [Datasets](#datasets)
+- [Requirements](#requirements)
+- [Setup](#setup)
+- [Running the Notebooks](#running-the-notebooks)
 
----
+## Learning Path
 
-## 📚 Table of Contents
+1. [Tokenization](Tokenization.ipynb)
+2. [Stop-word removal](Stopwords.ipynb)
+3. [Stemming](Stemming.ipynb)
+4. [Lemmatization](Lemmatization.ipynb)
+5. [Part-of-speech tagging](Parts_of_Speech.ipynb)
+6. [Named-entity recognition](Named_entity_recognition.ipynb)
+7. [Bag-of-Words, n-grams, and TF-IDF](BOW%2BN-GRAM%2BTF-IDF.ipynb)
+8. [Word2Vec](Word2vec.ipynb)
+9. SMS spam and Kindle sentiment projects
 
-1. [Introduction](#-introduction)
-2. [Technologies Used](#-technologies-used)
-3. [List of Practicals](#-list-of-practicals)
-4. [Practical Details](#-practical-details)
-5. [Installation and Setup](#-installation-and-setup)
-6. [How to Run](#-how-to-run)
-7. [Datasets Used](#-datasets-used)
-8. [Learning Outcomes](#-learning-outcomes)
-9. [Repository Structure](#-repository-structure)
-10. [Author](#-author)
+## Notebooks
 
----
+| Notebook | Topic | Key techniques |
+|---|---|---|
+| [Tokenization.ipynb](Tokenization.ipynb) | Sentence and word tokenization | `sent_tokenize`, `word_tokenize`, `wordpunct_tokenize` |
+| [Stopwords.ipynb](Stopwords.ipynb) | Stop-word removal | NLTK English and French stop-word lists |
+| [Stemming.ipynb](Stemming.ipynb) | Word stemming | Porter, regexp, and Snowball stemmers |
+| [Lemmatization.ipynb](Lemmatization.ipynb) | Dictionary-base word forms | `WordNetLemmatizer` |
+| [Parts_of_Speech.ipynb](Parts_of_Speech.ipynb) | POS tagging | NLTK `pos_tag` |
+| [Named_entity_recognition.ipynb](Named_entity_recognition.ipynb) | Named entities | NLTK POS tagging and `ne_chunk` |
+| [BOW+N-GRAM+TF-IDF.ipynb](BOW%2BN-GRAM%2BTF-IDF.ipynb) | Text feature representation | Bag-of-Words, n-grams, binary vectors, TF-IDF |
+| [Word2vec.ipynb](Word2vec.ipynb) | Word embeddings | Gensim `Word2Vec`, `KeyedVectors`, Google News vectors |
+| [Spam_ham_project_using_nltk.ipynb](Spam_ham_project_using_nltk.ipynb) | SMS spam classification | Cleaning, stemming, BoW, TF-IDF, Multinomial Naive Bayes |
+| [Spam_Ham_BOW_TFIDF_train_test.ipynb](Spam_Ham_BOW_TFIDF_train_test.ipynb) | Leakage-safe SMS classification | Train/test split before vectorization, BoW, TF-IDF |
+| [Spam_ham_project_using_word2vec,Avg_word2vec.ipynb](Spam_ham_project_using_word2vec%2CAvg_word2vec.ipynb) | Embedding-based SMS classification | Word2Vec and averaged vectors with Random Forest |
+| [Kindle_review_sentiment_analysis.ipynb](Kindle_review_sentiment_analysis.ipynb) | Product-review sentiment | KaggleHub, text cleaning, TF-IDF, Multinomial Naive Bayes |
 
-## 📖 Introduction
-Machine Learning is a branch of Artificial Intelligence that enables computers to learn patterns from data and make predictions or decisions without being explicitly programmed for every task.
+## Text-Processing Fundamentals
 
-This repository demonstrates different Machine Learning algorithms and their practical applications.
+### Tokenization
 
-**Major concepts covered:**
+[Tokenization.ipynb](Tokenization.ipynb) demonstrates how to split a paragraph into sentences and how to split sentences into words.
 
-- Data Preprocessing and Feature Scaling.
-- Principal Component Analysis (PCA).
-- Ridge and Lasso Regression.
-- Random Forest Classification.
-- Support Vector Machine (SVM).
-- Logistic Regression.
-- K-Means Clustering.
-- K-Medoids Clustering.
-- Gradient Boosting Regression.
-- XGBoost Classification.
-- Reinforcement Learning.
-- Q-Learning Algorithm.
+It compares NLTK tokenizers such as `sent_tokenize`, `word_tokenize`, `wordpunct_tokenize`, and `TreebankWordTokenizer`.
 
----
+### Stop-Word Removal
 
-## 🛠 Technologies Used
+[Stopwords.ipynb](Stopwords.ipynb) lists and removes common words that add limited meaning in many text-processing tasks.
 
-Technology | Purpose
+The notebook includes English and French stop-word sets, then applies stemming after stop-word removal.
 
-Python 3 | Programming language
+### Stemming
 
-Jupyter Notebook | Interactive coding environment
+[Stemming.ipynb](Stemming.ipynb) covers:
 
-NumPy | Numerical computations
+- Porter stemming
+- Regular-expression stemming
+- Snowball stemming
 
-Pandas | Data manipulation and analysis
+These methods reduce inflected words to stems, although a stem is not always a valid dictionary word.
 
-Matplotlib | Data visualization
+### Lemmatization
 
-Seaborn | Statistical visualization
+[Lemmatization.ipynb](Lemmatization.ipynb) uses `WordNetLemmatizer` to convert words to valid base forms. POS information can be passed to improve results for words that differ between noun and verb usage.
 
-Scikit-learn | Machine Learning algorithms
+### Part-of-Speech Tagging
 
-XGBoost | Gradient boosting implementation
+[Parts_of_Speech.ipynb](Parts_of_Speech.ipynb) applies `nltk.pos_tag` to identify parts of speech such as nouns, verbs, adjectives, and adverbs.
 
-Imbalanced-learn | Handling imbalanced datasets using SMOTE
+### Named-Entity Recognition
 
-Gymnasium | Reinforcement learning environments
+[Named_entity_recognition.ipynb](Named_entity_recognition.ipynb) combines POS tagging and NLTK's `ne_chunk` to identify names, organizations, locations, dates, and other entities in text.
 
----
+## Text Representation
 
-## 📋 List of Practicals
+### Bag-of-Words
 
-Practical No. | Notebook | Experiment
+[BOW+N-GRAM+TF-IDF.ipynb](BOW%2BN-GRAM%2BTF-IDF.ipynb) uses `CountVectorizer` to represent each document using word frequencies or binary word presence.
 
-01 | [ML_1.ipynb](ML_1.ipynb) | Principal Component Analysis (PCA)
+Bag-of-Words is simple and effective as a baseline, but it does not preserve long-range word order.
 
-02 | [ML_2.ipynb](ML_2.ipynb) | Ridge and Lasso Regression
+### N-Grams
 
-03 | [ML_3.ipynb](ML_3.ipynb) | Random Forest Classification
+The text-vectorization notebook demonstrates n-grams, including word sequences of length one through seven. N-grams preserve limited local word-order information.
 
-04 | [ML_4.ipynb](ML_4.ipynb) | Support Vector Machine (SVM)
+### TF-IDF
 
-05 | [ML_5.ipynb](ML_5.ipynb) | Logistic Regression for Forest Cover Type Classification
+`TfidfVectorizer` converts text into weighted feature vectors where repeated words receive frequency-based weighting and common words receive lower document-level importance.
 
-06 | [ML 6 final.ipynb](ML%206%20final.ipynb) | K-Means Clustering
+### Word2Vec
 
-07 | [ML 7 final.ipynb](ML%207%20final.ipynb) | K-Medoids Clustering
+[Word2vec.ipynb](Word2vec.ipynb) demonstrates Gensim word vectors and pretrained Google News embeddings. It also shows:
 
-08 | [ML 8 final.ipynb](ML%208%20final.ipynb) | Gradient Boosting Regression
+- Loading `KeyedVectors`
+- Inspecting vector dimensions
+- Finding semantically similar words
+- Querying nearest neighbors
 
-09 | [ML 9 final.ipynb](ML%209%20final.ipynb) | XGBoost Classification
+## Classification Projects
 
-11 | [ML 11 final.ipynb](ML%2011%20final.ipynb) | Q-Learning using Taxi Environment
+### SMS Spam Detection with NLTK
 
----
+[Spam_ham_project_using_nltk.ipynb](Spam_ham_project_using_nltk.ipynb) implements an end-to-end SMS spam classifier:
 
-## 🔬 Practical Details
+1. Load the SMS dataset.
+2. Remove non-letter characters.
+3. Convert text to lowercase.
+4. Remove English stop words.
+5. Apply stemming.
+6. Create BoW or TF-IDF features.
+7. Split data into training and test sets.
+8. Train Multinomial Naive Bayes.
+9. Evaluate accuracy and the classification report.
 
-### Practical 01: Principal Component Analysis (PCA)
-**Notebook:** [ML_1.ipynb](ML_1.ipynb)
-
-**Objective:** To implement Principal Component Analysis for dimensionality reduction and visualize high-dimensional data in a lower-dimensional space.
+### SMS Spam Detection with a Safe Train/Test Split
 
-**Dataset:** Wine Quality Dataset.
+[Spam_Ham_BOW_TFIDF_train_test.ipynb](Spam_Ham_BOW_TFIDF_train_test.ipynb) explicitly creates the train/test split before fitting `CountVectorizer` and `TfidfVectorizer`.
 
-**Concepts Covered:**
+This prevents vectorization settings learned from test messages from leaking into model training.
 
-- Data loading and exploration.
-- Handling missing values.
-- Feature selection.
-- Data standardization using StandardScaler.
-- Principal Component Analysis.
-- Reducing dimensions into two principal components.
-- Visualizing transformed data.
-- Understanding explained variance.
-**Output:** Displays a two-dimensional representation of the wine dataset using PCA.
+### SMS Spam Detection with Word2Vec
 
-### Practical 02: Ridge and Lasso Regression
-**Notebook:** [ML_2.ipynb](ML_2.ipynb)
+[Spam_ham_project_using_word2vec,Avg_word2vec.ipynb](Spam_ham_project_using_word2vec%2CAvg_word2vec.ipynb) preprocesses messages, creates Word2Vec embeddings, averages word vectors to represent each SMS, and trains a `RandomForestClassifier`.
 
-**Objective:** To implement Ridge and Lasso Regression and understand the effect of regularization on regression models.
+### Kindle Review Sentiment Analysis
 
-**Dataset:** Bike Sharing Dataset.
+[Kindle_review_sentiment_analysis.ipynb](Kindle_review_sentiment_analysis.ipynb) downloads the Kindle review dataset with KaggleHub and predicts sentiment from review text.
 
-**Concepts Covered:**
+The workflow includes HTML and text cleaning, stop-word removal, lemmatization, binary sentiment labeling from review ratings, TF-IDF vectorization, and Multinomial Naive Bayes classification.
 
-- Data preprocessing.
-- Independent and dependent variables.
-- Train-test splitting.
-- Feature scaling.
-- Ridge Regression (L2 Regularization).
-- Lasso Regression (L1 Regularization).
-- Model training and prediction.
-- Mean Squared Error.
-- R² Score.
-**Output:** Compares Ridge and Lasso regression performance using regression evaluation metrics.
+## Datasets
 
-### Practical 03: Random Forest Classification
-**Notebook:** [ML_3.ipynb](ML_3.ipynb)
+### SMS Spam Collection
 
-**Objective:** To implement a Random Forest Classifier to predict wine quality using chemical properties of wine.
+The `archive/` directory contains the SMS spam/ham dataset:
 
-**Dataset:** Wine Quality Dataset.
+- [SMSSpamCollection.csv](archive/SMSSpamCollection.csv)
+- [SpamCollectionSMS.txt](archive/SpamCollectionSMS.txt)
 
-**Concepts Covered:**
+The text file uses tab-separated `label` and `message` columns. Labels are usually `ham` or `spam`.
 
-- Data preprocessing.
-- Handling missing values.
-- Categorical feature encoding.
-- Train-test splitting.
-- Feature scaling.
-- Random Forest Classifier.
-- SMOTE for handling class imbalance.
-- Accuracy calculation.
-- Confusion Matrix.
-- Classification Report.
-- Feature Importance.
-**Output:** Predicts wine quality categories and evaluates the classification model.
+### Kindle Reviews
 
-### Practical 04: Support Vector Machine (SVM)
-**Notebook:** [ML_4.ipynb](ML_4.ipynb)
-
-**Objective:** To implement a Support Vector Machine classifier for breast cancer classification.
+The sentiment notebook downloads the Kindle Reviews dataset through KaggleHub:
 
-**Dataset:** Breast Cancer Wisconsin Dataset.
-
-**Concepts Covered:**
-
-- Dataset loading and exploration.
-- Data cleaning.
-- Handling unnecessary columns.
-- Encoding target variables.
-- Feature selection.
-- Standardization.
-- Support Vector Classifier (SVC).
-- Model training and testing.
-- Accuracy Score.
-- Confusion Matrix.
-- Classification Report.
-**Output:** Classifies breast cancer cases into malignant and benign categories.
-
-### Practical 05: Logistic Regression for Forest Cover Type Classification
-**Notebook:** [ML_5.ipynb](ML_5.ipynb)
-
-**Objective:** To implement Logistic Regression for predicting forest cover types based on geographical and environmental features.
-
-**Dataset:** Forest Cover Type Dataset (covtype.csv).
-
-**Concepts Covered:**
-
-- Dataset loading and exploration.
-- Handling missing values.
-- Feature and target separation.
-- Train-test splitting.
-- Feature scaling using StandardScaler.
-- Logistic Regression.
-- Multi-class classification.
-- Model training and prediction.
-- Accuracy evaluation.
-**Output:** Predicts the forest cover type using geographical and environmental information.
-
-### Practical 06: K-Means Clustering
-**Notebook:** [ML 6 final.ipynb](ML%206%20final.ipynb)
-
-**Objective:** To implement K-Means Clustering for grouping customers based on their purchasing behaviour.
-
-**Dataset:** Wholesale Customers Dataset.
-
-**Concepts Covered:**
-
-- Introduction to unsupervised learning.
-- Data exploration and preprocessing.
-- Feature scaling.
-- K-Means clustering algorithm.
-- Cluster formation.
-- Centroid calculation.
-- Elbow Method.
-- Silhouette Score.
-- Cluster visualization.
-**Output:** Groups wholesale customers into different clusters based on their purchasing patterns.
-
-### Practical 07: K-Medoids Clustering
-**Notebook:** [ML 7 final.ipynb](ML%207%20final.ipynb)
-
-**Objective:** To implement K-Medoids Clustering and group customers according to their purchasing behaviour.
-
-**Dataset:** Wholesale Customers Dataset.
-
-**Concepts Covered:**
-
-- Unsupervised learning.
-- Data preprocessing.
-- Feature standardization.
-- K-Medoids algorithm.
-- Selection of medoids.
-- Cluster assignment.
-- Principal Component Analysis for visualization.
-- Silhouette Score.
-- Comparison with K-Means.
-**Output:** Displays customer clusters using K-Medoids and evaluates clustering performance.
-
-### Practical 08: Gradient Boosting Regression
-**Notebook:** [ML 8 final.ipynb](ML%208%20final.ipynb)
-
-**Objective:** To implement Gradient Boosting Regression for predicting wine quality using chemical properties.
-
-**Dataset:** Wine Quality Dataset.
-
-**Concepts Covered:**
-
-- Data preprocessing.
-- Feature selection.
-- Train-test splitting.
-- Feature scaling.
-- Gradient Boosting Regressor.
-- Ensemble learning.
-- Sequential model training.
-- Prediction and evaluation.
-- Mean Absolute Error (MAE).
-- Mean Squared Error (MSE).
-- R² Score.
-**Output:** Predicts wine quality scores and evaluates the regression model.
-
-### Practical 09: XGBoost Classification
-**Notebook:** [ML 9 final.ipynb](ML%209%20final.ipynb)
-
-**Objective:** To implement an XGBoost Classifier for predicting whether a customer will purchase a travel product.
-
-**Dataset:** Travel Dataset.
-
-**Concepts Covered:**
-
-- Dataset exploration.
-- Data preprocessing.
-- Handling missing values.
-- Encoding categorical variables.
-- Feature selection.
-- Train-test splitting.
-- XGBoost Classifier.
-- SMOTE for class imbalance.
-- Model training and prediction.
-- ROC-AUC Score.
-- F1 Score.
-- Confusion Matrix.
-- Classification Report.
-**Output:** Predicts customer product purchase behaviour and evaluates the classification model.
-
-### Practical 11: Q-Learning using Taxi Environment
-**Notebook:** [ML 11 final.ipynb](ML%2011%20final.ipynb)
-
-**Objective:** To implement the Q-Learning algorithm using the Taxi environment in Gymnasium and understand reinforcement learning.
-
-**Environment:** Taxi-v4 (Gymnasium).
-
-**Concepts Covered:**
-
-- Introduction to Reinforcement Learning.
-- Agent and Environment.
-- States and Actions.
-- Rewards and Penalties.
-- Q-Table initialization.
-- Learning Rate.
-- Discount Factor.
-- Epsilon-Greedy Strategy.
-- Exploration and Exploitation.
-- Q-Value Updates.
-- Training over multiple episodes.
-**Q-Learning Update Formula:**
-
-Q(s,a) = Q(s,a) + α [r + γ max Q(s',a') − Q(s,a)]
-
-Where:
-
-- Q(s,a) = Current Q-value.
-- α = Learning rate.
-- r = Reward received.
-- γ = Discount factor.
-- s' = Next state.
-**Output:** Trains an agent to learn an effective strategy for picking up and dropping off passengers in the Taxi environment.
-
----
-
-## 💻 Installation and Setup
-Follow these steps to run the practicals on your local machine.
-
-### Step 1: Clone the Repository
-
-```
-git clone https://github.com/Pruthviraj2411/TY-ML.git
+```text
+bharadwaj6/kindle-reviews
 ```
 
-### Step 2: Navigate to the Repository
+A Kaggle account or configured Kaggle credentials may be needed by KaggleHub.
 
-```
-cd TY-ML
+## Requirements
+
+- Python 3
+- Jupyter Notebook or JupyterLab
+- NLTK
+- pandas
+- NumPy
+- scikit-learn
+- Gensim
+- KaggleHub
+- Beautiful Soup
+- `svgling` for optional SVG rendering
+
+## Setup
+
+Create a virtual environment and install dependencies:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install jupyter nltk pandas numpy scikit-learn gensim kagglehub beautifulsoup4 svgling
 ```
 
-### Step 3: Install Required Libraries
+Download the NLTK resources used by the notebooks:
 
-```
-pip install numpy pandas matplotlib seaborn scikit-learn jupyter scipy imbalanced-learn xgboost scikit-learn-extra gymnasium
+```python
+import nltk
+
+nltk.download("punkt")
+nltk.download("punkt_tab")
+nltk.download("stopwords")
+nltk.download("wordnet")
+nltk.download("omw-1.4")
+nltk.download("averaged_perceptron_tagger_eng")
+nltk.download("maxent_ne_chunker_tab")
+nltk.download("words")
 ```
 
-### Step 4: Launch Jupyter Notebook
+Older NLTK releases may require `averaged_perceptron_tagger` instead of `averaged_perceptron_tagger_eng`.
 
-```
+## Running the Notebooks
+
+```bash
 jupyter notebook
 ```
-Open the required practical notebook and execute the cells sequentially.
 
----
-
-## ▶️ How to Run
-
-1. Clone or download the repository.
-2. Install Python 3.
-3. Install the required Python libraries.
-4. Open the repository in Jupyter Notebook.
-5. Select the practical notebook.
-6. Make sure the required dataset is available.
-7. Run all cells sequentially.
-8. Observe the model predictions, graphs, and evaluation results.
-**Important:** Some notebooks contain local file paths from the original development environment. Update those paths to match your local dataset locations before running them.
-
----
-
-## 📊 Datasets Used
-The repository uses the following datasets:
-
-Dataset | Application
-
-Wine Quality | PCA, Random Forest and Gradient Boosting
-
-Bike Sharing | Ridge and Lasso Regression
-
-Breast Cancer Wisconsin | SVM Classification
-
-Forest Cover Type | Logistic Regression
-
-Wholesale Customers | K-Means and K-Medoids
-
-Travel Dataset | XGBoost Classification
-
-Taxi Environment | Q-Learning
-**Note:** The `covtype.csv` dataset is included in this repository. Other datasets may need to be obtained separately.
-
----
-
-## 🎯 Learning Outcomes
-After completing these practicals, students will be able to:
-
-- Understand fundamental Machine Learning concepts.
-- Differentiate between supervised and unsupervised learning.
-- Perform data preprocessing and feature scaling.
-- Apply dimensionality reduction using PCA.
-- Implement regression algorithms.
-- Implement classification algorithms.
-- Understand ensemble learning techniques.
-- Perform customer segmentation using clustering.
-- Evaluate models using suitable performance metrics.
-- Implement XGBoost for classification.
-- Understand reinforcement learning concepts.
-- Implement Q-Learning using Gymnasium.
-- Apply machine learning algorithms to real-world datasets.
-
----
-
-## 📁 Repository Structure
-
-```
-TY-ML/
-│
-├── ML_1.ipynb
-├── ML_2.ipynb
-├── ML_3.ipynb
-├── ML_4.ipynb
-├── ML_5.ipynb
-│
-├── ML 6 final.ipynb
-├── ML 7 final.ipynb
-├── ML 8 final.ipynb
-├── ML 9 final.ipynb
-├── ML 11 final.ipynb
-│
-├── covtype.csv
-│
-└── README.md
-```
-
----
-
-## 👨‍💻 Author
-**Pruthviraj Deshmukh**
-
-Third Year – Data Science
-
-GitHub: [@Pruthviraj2411](https://github.com/Pruthviraj2411)
-
-Repository: [TY-ML](https://github.com/Pruthviraj2411/TY-ML)
-
----
-
-## ⭐ Support
-If you find this repository helpful for learning Machine Learning and preparing for practical examinations, consider giving it a ⭐ on GitHub.
-
-**Thank you for visiting this repository!**
-
-Happy Learning and Happy Coding! 🚀
+Open the repository in Jupyter and run cells in order. Notebook paths containing local absolute dataset locations may need to be changed to paths relative to this repository.
